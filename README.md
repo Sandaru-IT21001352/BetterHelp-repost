@@ -1,10 +1,11 @@
 Please go under edit and edit this file as needed for your project.  There is no seperate documentation needed.
 
-# Project Name - 
-# Student Id - 
-# Student Name - 
+# Project Name - BetterHelp
+# Student Id - IT21001352
+# Student Name - Madhubhashana K.S
 
 #### 01. Brief Description of Project - 
+"BetterHelp" is a mobile application that aims to serve as a centralized platform for connecting individuals with volunteer opportunities. Users can easily discover diverse volunteer opportunities, ranging from beach clean-ups, disaster relief efforts, animal shelter volunteering, food giveaways, and more. There are mainly two types of users. The first user group consists of organizers who will use the app to post volunteering events by providing a schedule, location, and other details. The other user group comprises volunteers who seek opportunities that align with their time, skills, and resources to make a positive impact. If they wish to participate in these events, they can confirm their participation through the application.
 #### 02. Users of the System - 
 #### 03. What is unique about your solution -
 #### 04. Briefly document the functionality of the screens you have (Include screen shots of images)
