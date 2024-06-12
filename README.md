@@ -14,9 +14,9 @@
 Individuals who are interested in volunteering and organizations that are looking for volunteers.
 #### 03. What is unique about your solution -
 
+- Map integration to show the location of the volunteering events.
 - The application provides a centralized platform for both organizers and volunteers to connect.
 - The application allows organizers to post volunteering events by providing a schedule, location, and other details.
-- Map integration to show the location of the volunteering events.
 
 #### 04. Briefly document the functionality of the screens you have (Include screen shots of images)
 
@@ -149,7 +149,7 @@ final class BetterHelpTests: XCTestCase {
 
 UI Testing:
 
-Following code is UI testing the user follow of logging in, searching for an event, joining the event, and logging out.
+Following code is UI testing the user flow of logging in, searching for an event, joining the event, and logging out.
 
 ```swift
 import XCTest
@@ -211,7 +211,7 @@ For the development of the BetterHelp app, the following implementation decision
 
 #### 09. Reflection
 <!-- 
-Challenges that you faced in doing the assingment (other than know technical issues of getting hold of a proper Mac machine).
+Challenges that you faced in doing the assignment (other than know technical issues of getting hold of a proper Mac machine).
 How would have approached this Assignment differently -->
 
 Main challenges faced during the development of the BetterHelp app were related to the integration of the map view and the implementation of the event creation feature. The map view integration was challenging due to the complexity of the MapKit framework. The event creation feature was challenging due to the need to store event data in a cloud database and retrieve it when needed. If I were to approach this assignment differently, I would have spent more time on the design phase to ensure that all features are well thought out and planned before starting the implementation phase.
