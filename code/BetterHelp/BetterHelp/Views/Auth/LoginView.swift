@@ -16,6 +16,10 @@ struct LoginView: View {
         NavigationStack{
             VStack {
                 VStack(spacing: 40) {
+                    Image("BetterHelp_Logo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 200, height: 200)
                     CustomInputField(imageName: "envelope",
                                      placeholderText: "Email",
                                      textCase: .lowercase,

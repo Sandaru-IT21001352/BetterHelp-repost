@@ -11,6 +11,8 @@ import SwiftUI
 
 struct EventDetailsView: View {
     let event: Event
+    @StateObject var eventViewModel = EventListViewModel()
+
     
     var body: some View {
         ScrollView {
@@ -101,7 +103,10 @@ struct EventDetailsView: View {
                 )
                 
                 Button(action: {
-                    // Action for the button
+                    EventService.joinEvent(event: event, completion: {_ in 
+                        eventViewModel.fetchEvents()
+                        print("Event joined")
+                    }) 
                 }) {
                     Label("Join Event", systemImage: "person.crop.circle.badge.plus")
                         .font(.headline)

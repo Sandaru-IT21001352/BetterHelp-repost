@@ -9,7 +9,7 @@ import Firebase
 import FirebaseFirestore
 import SwiftUI
 
-struct Event: Identifiable, Decodable {
+struct Event: Identifiable, Decodable, Equatable {
     @DocumentID var id: String?
     var title: String
     var description: String

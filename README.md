@@ -52,37 +52,49 @@ Individuals who are interested in volunteering and organizations that are lookin
 
 
 #### 05. Give examples of best practices used when writing code
-e.g The code below uses consistent naming conventions for variables, uses structures and constants where ever possible. (Elaborate a bit more on what you did)
+<!-- e.g The code below uses consistent naming conventions for variables, uses structures and constants where ever possible. (Elaborate a bit more on what you did) -->
 
-```
-  struct User {
-    let firstName: String
-    let lastName: String
-    let age: Int
-    let email: String?
+The following code snippet demonstrates the use of best practices when writing code, such as consistent naming conventions, the use of structures, and constants where possible. The code snippet defines a Swift struct called Event that represents a volunteering event. The struct includes properties for the event's title, description, date, location, user ID, participants, duration, city, available slots, and image URL.
+
+```swift
+import Firebase
+import FirebaseFirestore
+import SwiftUI
+
+struct Event: Identifiable, Decodable {
+    @DocumentID var id: String?
+    var title: String
+    var description: String
+    var date: Timestamp
+    var location: GeoPoint
+    var userId: String
+    var participants: [String] // Array to store the user IDs of participants
+    var duration: Int
+    var city: String
+    var availableSlots: Int
+    var imageURL: String
     
-    init(firstName: String, lastName: String, age: Int, email: String? = nil) {
-        self.firstName = firstName
-        self.lastName = lastName
-        self.age = age
-        self.email = email
+    
+    // Additional properties for managing event participation
+    var isUserParticipant: Bool { 
+        guard let currentUserID = Auth.auth().currentUser?.uid else {
+            return false
+        }
+        return participants.contains(currentUserID)
     }
     
-    func sendEmail(to recipient: String, subject: String, message: String) {
-        guard let email = self.email else {
-            print("Cannot send email. No email address on file.")
-            return
-        }
-        
-        // Code to send email goes here
-        print("Sending email to \(recipient) from \(email) with subject: \(subject)")
-        print("Message: \(message)")
+    // Additional methods for managing event participation
+    mutating func addParticipant(userID: String) {
+        participants.append(userID)
+    }
+    
+    mutating func removeParticipant(userID: String) {
+        participants.removeAll { $0 == userID }
     }
 }
 ```
 
 #### 06. UI Components used
-
 
 The following components were used in the BetterHelp App:
  - Button
@@ -109,11 +121,39 @@ Both unit testing and UI testing were carried out for the BetterHelp app.
 
 Unit Testing:
 Following classes implemented unit testing which create event in firebase and delete it.
+```swift
+import XCTest
+import Firebase
 
+@testable import BetterHelp
+
+final class BetterHelpTests: XCTestCase {
+    func testEventService() throws {
+        let event = Event(id: "1", title: "Test Event", description: "This is a test event", date: Timestamp(date: Date()), location: GeoPoint(latitude: 0, longitude: 0), userId: "1", participants: [], duration: 60, city: "Test City", availableSlots: 10, imageURL: "https://example.com/image.jpg")
+
+        EventService.createEvent(event: event) { (error) in
+            XCTAssertNil(error, "Error creating event")
+        }
+
+        EventService.fetchEvents { (events) in
+            XCTAssertNotNil(events, "Events not fetched")
+        }
+        
+        EventService.deleteEvent(event: event) { (error) in
+            XCTAssertNil(error, "Error deleting event")
+        }
+        
+    }
+}
+```
 
 UI Testing:
 
+Following code is UI testing the user follow of logging in, searching for an event, joining the event, and logging out.
+
 ```swift
+import XCTest
+
 final class BetterHelpUITests: XCTestCase {
  func testJoinEvent() throws {
         let app = XCUIApplication()

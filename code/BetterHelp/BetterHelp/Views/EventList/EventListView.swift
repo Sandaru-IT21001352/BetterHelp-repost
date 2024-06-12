@@ -26,9 +26,9 @@ struct EventListView: View {
                 NavigationLink(destination: EventDetailsView(event: event)) {
                     EventRowView(event: event)
                 }
-            }
+            }         .animation(.default, value: filteredEvents)
+   
             .listStyle(.plain)
-            
             .navigationTitle("Search Events")
             .searchable(text: $searchText)
         }

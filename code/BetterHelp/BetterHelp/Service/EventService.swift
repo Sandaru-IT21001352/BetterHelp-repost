@@ -71,7 +71,9 @@ struct EventService {
         print("Document added with ID: \(ref!.documentID)")
       }
       completion(error)
+        
     }
+      
   }
 
   // MARK: - Update Event
@@ -117,6 +119,34 @@ struct EventService {
         guard let imageUrl = imageUrl?.absoluteString else { return }
         completion(imageUrl)  //video 03:54:03
       }
+    }
+  }
+
+ // MARK: - Delete Event
+  static func deleteEvent(event: Event, completion: @escaping (Error?) -> Void) {
+    let db = Firestore.firestore()
+    db.collection("events").document(event.id!).delete { error in
+      if let error = error {
+        print("Error removing document: \(error.localizedDescription)")
+      } else {
+        print("Document successfully removed")
+      }
+      completion(error)
+    }
+  }
+
+  // MARK: - Join Event
+  static func joinEvent(event: Event, completion: @escaping (Error?) -> Void) {
+    let db = Firestore.firestore()
+    db.collection("events").document(event.id!).updateData([
+      "participants": FieldValue.arrayUnion([Auth.auth().currentUser!.uid])
+    ]) { error in
+      if let error = error {
+        print("Error joining event: \(error.localizedDescription)")
+      } else {
+        print("Successfully joined event")
+      }
+      completion(error)
     }
   }
 

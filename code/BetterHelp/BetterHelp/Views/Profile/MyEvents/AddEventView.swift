@@ -13,6 +13,8 @@ import SwiftUI
 struct AddEventView: View {
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var authService: AuthService
+    @StateObject var eventViewModel = EventListViewModel()
+    
     
     
     @State private var title: String = ""
@@ -109,7 +111,7 @@ struct AddEventView: View {
                     }
                 } else {
                     PhotosPicker(selection: $eventImageItem, matching: .images) {
-                        Label("Select a image", systemImage: "photo.on.rectangle.angled")
+                        Label("Select an image", systemImage: "photo.on.rectangle.angled")
                     }
                 }
             }
@@ -151,18 +153,15 @@ struct AddEventView: View {
                             showAlert = true
                             print("Error adding event: \(error.localizedDescription)")
                         } else {
-                            presentationMode.wrappedValue.dismiss()
+                            eventViewModel.fetchEvents()
                             print("Event added successfully")
+                            presentationMode.wrappedValue.dismiss()
                         }
                     }
                 }
             }) {
                 Text("Add Event")
                     .frame(maxWidth: .infinity, alignment: .center)
-                //              .padding()
-                //              .background(Color.blue)
-                //              .foregroundColor(.white)
-                //              .cornerRadius(8)
             }
                     .alert(isPresented: $showAlert) {
                       Alert(
