@@ -8,34 +8,87 @@
 import SwiftUI
 import MapKit
 
-struct DiscoverView: View {
-    let manager = CLLocationManager()
-    @State var cameraPosition: MapCameraPosition = .userLocation(fallback: .automatic)
- 
-    
-    
-//    @State private var region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude:  6.9040402, longitude:79.955239), span: MKCoordinateSpan(latitudeDelta: 100, longitudeDelta: 100))
-//    
-//    
-//    var cityHallLocation = CLLocationCoordinate2D(latitude:  6.904040, longitude: 79.955239)
-//    var publicLibraryLocation = CLLocationCoordinate2D(latitude: 37.778486, longitude: -122.415821)
-//    var playgroundLocation = CLLocationCoordinate2D(latitude: 37.779379, longitude: -122.418433)
-    
 
+extension CLLocationCoordinate2D {
+    static let sriLanka: Self = .init(
+        latitude: 7.517242,
+        longitude: 80.779494
+    )
+}
+
+struct DiscoverView: View {
+    @StateObject var eventViewModel = EventListViewModel()
+    let manager = CLLocationManager()
+    
+    
+    @State var cameraPosition: MapCameraPosition = .userLocation(
+        fallback: .camera(
+            MapCamera(centerCoordinate: .sriLanka, distance: 0)
+        )
+    )
+    
+    
+    
+//    let rect = MKMapRect(
+//        origin: MKMapPoint(.sriLanka),
+//        size: MKMapSize(width: 100, height: 100)
+//    )
+    
+   
+//    @State var cameraPosition: MapCameraPosition = 
+////        .userLocation(fallback: .automatic)
+//        .region(MKCoordinateRegion(center: .sriLanka, span: MKCoordinateSpan(latitudeDelta: 4, longitudeDelta: 4)))
+    
+//    @State private var position: MapCameraPosition = .userLocation(
+//           followsHeading: true,
+//           fallback: .rect(rect)
+//       )
+//    
+//    
+    
     var body: some View {
-        Map(position: $cameraPosition) {
+        Map(position: $cameraPosition
+        
+        
+        
+        ) {
             UserAnnotation()
+            ForEach(eventViewModel.events, id: \.id) { event in
+                //                EventAnnotation(event: event)
+                Marker(event.title, coordinate: CLLocationCoordinate2D(latitude: event.location.latitude, longitude: event.location.longitude))
+                
+            }
         }
         .mapControls{
             MapUserLocationButton()
         }
         .onAppear{
             manager.requestWhenInUseAuthorization()
+            
         }
     }
-    
 }
 
 #Preview {
     DiscoverView()
 }
+
+
+//                  let region = MKCoordinateRegion(center: .userLocation, span: MKCoordinateSpan(latitudeDelta: 500, longitudeDelta: 500))
+//            cameraPosition = .region(region)
+//                }
+//            }
+// func updateCameraPosition() {
+//     if let userLocation = manager {
+//         let userRegion = MKCoordinateRegion(
+//             center: userLocation.coordinate,
+//             span: MKCoordinateSpan(
+//                 latitudeDelta: 0.15,
+//                 longitudeDelta: 0.15
+//             )
+//         )
+//         withAnimation {
+//             cameraPosition = .region(userRegion)
+//         }
+//     }
+// }

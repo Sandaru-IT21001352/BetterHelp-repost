@@ -6,6 +6,8 @@
 //
 
 import Firebase
+import FirebaseStorage
+import SwiftUI
 
 struct EventService {
 
@@ -34,10 +36,12 @@ struct EventService {
         let availableSlots = data["availableSlots"] as? Int ?? 0
         let duration = data["duration"] as? Int ?? 0
         let city = data["city"] as? String ?? ""
+        let imageURL = data["imageURL"] as? String ?? ""
 
         return Event(
           id: id, title: title, description: description, date: date, location: location,
-          userId: userId, participants: participants, duration: duration, city: city,availableSlots: availableSlots)
+          userId: userId, participants: participants, duration: duration, city: city,
+          availableSlots: availableSlots, imageURL: imageURL)
       }
       completion(events)
     }
@@ -50,12 +54,16 @@ struct EventService {
     ref = db.collection("events").addDocument(data: [
       "title": event.title,
       "description": event.description,
-      "date": event.date,
-      "location": event.location,
       "userId": event.userId,
       "participants": event.participants,
-      "availableSlots": event.availableSlots,
+
+      "date": event.date,
       "duration": event.duration,
+      "availableSlots": event.availableSlots,
+
+      "city": event.city,
+      "location": event.location,
+      "imageURL": event.imageURL
     ]) { error in
       if let error = error {
         print("Error adding document: \(error.localizedDescription)")
@@ -87,4 +95,29 @@ struct EventService {
       completion(error)
     }
   }
+
+// MARK: - Upload image
+  static func uploadImage(data: Data, completion: @escaping (String) -> Void) {
+    guard let image = UIImage(data: data), let imageData = image.jpegData(compressionQuality: 0.5)
+    else {
+      print("DEBUG: Failed to upload image with error: data conversion")
+      return
+    }
+
+    let filename = NSUUID().uuidString
+    let ref = Storage.storage().reference(withPath: "/event_images/\(filename)")
+
+    ref.putData(imageData, metadata: nil) { _, error in
+      if let error = error {
+        print("DEBUG: Failed to upload image with error: \(error.localizedDescription)")
+        return
+      }
+
+      ref.downloadURL { imageUrl, _ in
+        guard let imageUrl = imageUrl?.absoluteString else { return }
+        completion(imageUrl)  //video 03:54:03
+      }
+    }
+  }
+
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    @State private var selection = 0
+    @State private var selection = 2
     
     var body: some View {
             TabView(selection: $selection){

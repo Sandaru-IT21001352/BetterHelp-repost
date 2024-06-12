@@ -6,14 +6,19 @@
 //
 
 import SwiftUI
+import Kingfisher
 
 struct EventListView: View {
     @StateObject var eventViewModel = EventListViewModel()
-
+    
     var body: some View {
         NavigationStack {
             List(eventViewModel.events) { event in
-                EventRowView(event: event)
+                NavigationLink {
+                    EventDetailsView(event: event)
+                } label: {
+                    EventRowView(event: event)
+                }
             }
             .navigationTitle("Events")
         }
@@ -24,20 +29,36 @@ struct EventListView: View {
     EventListView()
 }
 
+import Kingfisher
 
 struct EventRowView: View {
     let event: Event
     
     var body: some View {
-        VStack(alignment: .leading) {
+//        VStack(alignment: .leading) {
+//            Text(event.title)
+//                .font(.headline)
+////            Text(event.description)
+////                .font(.subheadline)
+////            Text("Date: \(event.date.dateValue())")
+////                .font(.caption)
+////            Text("Location: \(event.city)")
+////                .font(.caption)
+//            KFImage(URL(string: event.imageURL)!)
+//                .resizable()
+//                .scaledToFit()
+//            
+//        }
+        VStack(alignment: .leading){
+            KFImage(URL(string: event.imageURL)!)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(maxHeight: 350)
+                .cornerRadius(10)
             Text(event.title)
+                .foregroundStyle(.primary)
                 .font(.headline)
-            Text(event.description)
-                .font(.subheadline)
-            Text("Date: \(event.date.dateValue())")
-                .font(.caption)
-            Text("Location: \(event.city)")
-                .font(.caption)
         }
+        .padding(.leading, 15)
     }
 }

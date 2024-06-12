@@ -12,11 +12,11 @@ struct ContentView: View {
     @EnvironmentObject var authService: AuthService
     var body: some View {
         Group {
-//            if authService.userSession == nil {
-//                LoginView()
-//            } else {
+            if authService.userSession == nil {
+                LoginView()
+            } else {
                 HomeView()
-//            }
+            }
         }
     }
 }

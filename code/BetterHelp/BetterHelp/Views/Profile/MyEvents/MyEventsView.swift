@@ -8,14 +8,17 @@
 import SwiftUI
 
 struct MyEventsView: View {
+    @StateObject var eventViewModel = EventListViewModel()
+    
+    // TODO: filter out users events
     var body: some View {
-            List{
-                ForEach(0..<10) { _ in
-                    NavigationLink(destination: EventDetailsView()) {
-                        EventRow()
-                    }
-                }
+        List(eventViewModel.events) { event in
+            NavigationLink {
+                EventDetailsView(event: event)
+            } label: {
+                EventRow()
             }
+        }
            
         .toolbar {
             NavigationLink(destination: AddEventView()) {

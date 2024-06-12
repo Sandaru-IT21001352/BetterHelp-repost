@@ -7,11 +7,45 @@ Please go under edit and edit this file as needed for your project.  There is no
 #### 01. Brief Description of Project - 
 "BetterHelp" is a mobile application that aims to serve as a centralized platform for connecting individuals with volunteer opportunities. Users can easily discover diverse volunteer opportunities, ranging from beach clean-ups, disaster relief efforts, animal shelter volunteering, food giveaways, and more. There are mainly two types of users. The first user group consists of organizers who will use the app to post volunteering events by providing a schedule, location, and other details. The other user group comprises volunteers who seek opportunities that align with their time, skills, and resources to make a positive impact. If they wish to participate in these events, they can confirm their participation through the application.
 #### 02. Users of the System - 
+Individuals who are interested in volunteering and organizations that are looking for volunteers.
 #### 03. What is unique about your solution -
-#### 04. Briefly document the functionality of the screens you have (Include screen shots of images)
-e.g. The first screen is used to capture a photo and it will be then processed for identifying the landmarks in the photo.
 
-![Screen 1](Resources/screen01.png)  
+- The application provides a centralized platform for both organizers and volunteers to connect.
+- The application allows organizers to post volunteering events by providing a schedule, location, and other details.
+- Map integration to show the location of the volunteering events.
+
+#### 04. Briefly document the functionality of the screens you have (Include screen shots of images)
+
+
+##### Screen 1 - Login Screen
+<img src="Resources/screen_login.png" width="350"> 
+
+##### Screen 2 - Registration Screen
+<img src="Resources/screen_registration.png" width="350">
+
+##### Screen 3 - Home Screen (Map Discovery)
+<img src="Resources/screen_home.png" width="350">
+
+##### Screen 4 - Event Search Screen
+<img src="Resources/screen_search.png" width="350">
+
+##### Screen 5 - Event Details Screen
+<img src="Resources/screen_event_details.png" width="350">
+
+##### Screen 6 - Profile Screen
+<img src="Resources/screen_profile.png" width="350">
+
+#### Screen 7 - My Events Screen
+<img src="Resources/screen_my_events.png" width="350">
+
+##### Screen 8 - Create Event Screen
+<img src="Resources/screen_create_event.png" width="350">
+<img src="Resources/screen_create_event_2.png" width="350">
+
+##### Screen 9 - Signed Events Screen
+<img src="Resources/screen_signed_events.png" width="350">
+
+
 
 #### 05. Give examples of best practices used when writing code
 e.g The code below uses consistant naming conventions for variables, uses structures and constants where ever possible. (Elaborate a bit more on what you did)
@@ -45,29 +79,62 @@ e.g The code below uses consistant naming conventions for variables, uses struct
 
 #### 06. UI Components used
 
-e.g. The following components were used in the Landmark Identify App, UIButton, UIAlert, UIViewController, UINavigationController
+
+The following components were used in the BetterHelp App:
+ - Button
+ - Text Field
+ - Label
+ - Image View
+ - Map View
+ - Table View
+ - Navigation Bar
+ - Tab Bar
+ - Stack View
+ - Collection View
+ - Alert Controller
 
 #### 07. Testing carried out
 
-e.g. The following classes implemented unit testing for the ```Landmark struct``` and ```Location struct```. 
+<!-- e.g. The following classes implemented unit testing for the ```Landmark struct``` and ```Location struct```. 
 
 ```
     struct TestLandMarks {
        let name: String
-```
+``` -->
+Both unit testing and UI testing were carried out for the BetterHelp app. 
+
+Unit Testing:
+Following classes implemented unit testing which create event in firebase and delete it.
+
+
+UI Testing:
+
+
 
 #### 08. Documentation 
 
 (a) Design Choices
+The BetterHelp app was designed to be user-friendly and intuitive. The app features a clean and simple user interface that allows users to easily navigate through the app and access the features they need. The app uses a tab bar to provide quick access to the main sections of the app, such as the home screen, event search screen, and profile screen. The app also uses a navigation bar to allow users to navigate between screens within each section. The app features a map view on the home screen that displays the location of volunteering events near the user's current location. Users can tap on a pin on the map to view more details about the event, such as the event name, date, time, and location. 
+
+<!-- The app also features a search screen that allows users to search for events based on various criteria, such as event name, date, and location. Users can tap on an event in the search results to view more details about the event. The app also features a profile screen that displays the user's profile information, such as their name, email address, and profile picture. Users can tap on the edit button to edit their profile information. The app also features a my events screen that displays a list of events that the user has signed up for. Users can tap on an event in the list to view more details about the event. The app also features a create event screen that allows organizers to create new volunteering events by providing a name, date, time, location, and other details. The app also features a signed events screen that displays a list of events that the user has signed up for. Users can tap on an event in the list to view more details about the event. -->
 
 (b) Implementation Decisions
+For the development of the BetterHelp app, the following implementation decisions were made:
+- Authentication: Firebase Authentication was used to authenticate users.
+- Database: Firebase Realtime Database was used to store event data.
+- Map Integration: MapKit framework was used to integrate the map view.
 
-(c) Challenges
+
+
+<!-- 
+(c) Challenges -->
 
 #### 09. Reflection
-
+<!-- 
 Challenges that you faced in doing the assingment (other than know technical issues of getting hold of a proper Mac machine).
-How would have approached this Assignment differently
+How would have approached this Assignment differently -->
+
+Main challenges faced during the development of the BetterHelp app were related to the integration of the map view and the implementation of the event creation feature. The map view integration was challenging due to the complexity of the MapKit framework. The event creation feature was challenging due to the need to store event data in a database and retrieve it when needed. If I were to approach this assignment differently, I would have spent more time on the design phase to ensure that all features are well thought out and planned before starting the implementation phase.
 
   
 

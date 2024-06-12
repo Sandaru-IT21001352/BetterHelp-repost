@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8021423C2C15A0BC00BC34F8 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 8021423B2C15A0BC00BC34F8 /* Kingfisher */; };
 		8022034C2C10D3A200757C1E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8022034B2C10D3A200757C1E /* LoginView.swift */; };
 		802203502C10D3F900757C1E /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8022034F2C10D3F900757C1E /* AuthService.swift */; };
 		802203532C10D66C00757C1E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 802203522C10D66C00757C1E /* HomeView.swift */; };
@@ -21,6 +22,7 @@
 		80889FFF2C14B33900F73C8A /* EventDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80889FFE2C14B33900F73C8A /* EventDetailsView.swift */; };
 		8088A0012C14E4F600F73C8A /* EventListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8088A0002C14E4F600F73C8A /* EventListView.swift */; };
 		8088A0052C14E5BC00F73C8A /* EventsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8088A0042C14E5BC00F73C8A /* EventsViewModel.swift */; };
+		8088CDD32C1903E0007F7C0D /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8088CDD22C1903E0007F7C0D /* Launch Screen.storyboard */; };
 		80A755962C11F02700095D31 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80A755952C11F02700095D31 /* ProfileView.swift */; };
 		80A94AC92C11FC25002C07F3 /* AddEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80A94AC82C11FC25002C07F3 /* AddEventView.swift */; };
 		80A94ACB2C121065002C07F3 /* Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80A94ACA2C121065002C07F3 /* Event.swift */; };
@@ -72,6 +74,7 @@
 		80889FFE2C14B33900F73C8A /* EventDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDetailsView.swift; sourceTree = "<group>"; };
 		8088A0002C14E4F600F73C8A /* EventListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventListView.swift; sourceTree = "<group>"; };
 		8088A0042C14E5BC00F73C8A /* EventsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsViewModel.swift; sourceTree = "<group>"; };
+		8088CDD22C1903E0007F7C0D /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		80A755952C11F02700095D31 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		80A94AC82C11FC25002C07F3 /* AddEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEventView.swift; sourceTree = "<group>"; };
 		80A94ACA2C121065002C07F3 /* Event.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
@@ -95,6 +98,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8021423C2C15A0BC00BC34F8 /* Kingfisher in Frameworks */,
 				80E3DA142C10A9EC006C66B4 /* FirebaseAuth in Frameworks */,
 				80E3DA162C10A9EC006C66B4 /* FirebaseFirestore in Frameworks */,
 				80E3DA182C10A9EC006C66B4 /* FirebaseStorage in Frameworks */,
@@ -253,6 +257,7 @@
 				80E3D9E62C10A881006C66B4 /* ContentView.swift */,
 				80E3D9E82C10A884006C66B4 /* Assets.xcassets */,
 				80E3DA0E2C10A8DD006C66B4 /* GoogleService-Info.plist */,
+				8088CDD22C1903E0007F7C0D /* Launch Screen.storyboard */,
 			);
 			path = BetterHelp;
 			sourceTree = "<group>";
@@ -302,6 +307,7 @@
 				80E3DA132C10A9EC006C66B4 /* FirebaseAuth */,
 				80E3DA152C10A9EC006C66B4 /* FirebaseFirestore */,
 				80E3DA172C10A9EC006C66B4 /* FirebaseStorage */,
+				8021423B2C15A0BC00BC34F8 /* Kingfisher */,
 			);
 			productName = BetterHelp;
 			productReference = 80E3D9E12C10A881006C66B4 /* BetterHelp.app */;
@@ -377,6 +383,7 @@
 			mainGroup = 80E3D9D82C10A881006C66B4;
 			packageReferences = (
 				80E3DA122C10A9EC006C66B4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8021423A2C15A0BC00BC34F8 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
 			productRefGroup = 80E3D9E22C10A881006C66B4 /* Products */;
 			projectDirPath = "";
@@ -396,6 +403,7 @@
 			files = (
 				80E3D9EC2C10A884006C66B4 /* Preview Assets.xcassets in Resources */,
 				80E3D9E92C10A884006C66B4 /* Assets.xcassets in Resources */,
+				8088CDD32C1903E0007F7C0D /* Launch Screen.storyboard in Resources */,
 				80E3DA0F2C10A8DD006C66B4 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -612,7 +620,7 @@
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Location Required";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -642,7 +650,7 @@
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Location Required";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -772,6 +780,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		8021423A2C15A0BC00BC34F8 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.11.0;
+			};
+		};
 		80E3DA122C10A9EC006C66B4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
@@ -783,6 +799,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		8021423B2C15A0BC00BC34F8 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8021423A2C15A0BC00BC34F8 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
 		80E3DA132C10A9EC006C66B4 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 80E3DA122C10A9EC006C66B4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
