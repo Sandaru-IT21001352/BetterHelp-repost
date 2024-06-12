@@ -18,7 +18,7 @@
 		802203632C11065700757C1E /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 802203622C11065700757C1E /* User.swift */; };
 		80889FF92C14A85D00F73C8A /* EventService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80889FF82C14A85D00F73C8A /* EventService.swift */; };
 		80889FFB2C14A8EF00F73C8A /* MyEventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80889FFA2C14A8EF00F73C8A /* MyEventsView.swift */; };
-		80889FFD2C14A9D100F73C8A /* SignedEventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80889FFC2C14A9D100F73C8A /* SignedEventsView.swift */; };
+		80889FFD2C14A9D100F73C8A /* JoinedEventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80889FFC2C14A9D100F73C8A /* JoinedEventsView.swift */; };
 		80889FFF2C14B33900F73C8A /* EventDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80889FFE2C14B33900F73C8A /* EventDetailsView.swift */; };
 		8088A0012C14E4F600F73C8A /* EventListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8088A0002C14E4F600F73C8A /* EventListView.swift */; };
 		8088A0052C14E5BC00F73C8A /* EventsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8088A0042C14E5BC00F73C8A /* EventsViewModel.swift */; };
@@ -70,7 +70,7 @@
 		802203622C11065700757C1E /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		80889FF82C14A85D00F73C8A /* EventService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventService.swift; sourceTree = "<group>"; };
 		80889FFA2C14A8EF00F73C8A /* MyEventsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyEventsView.swift; sourceTree = "<group>"; };
-		80889FFC2C14A9D100F73C8A /* SignedEventsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignedEventsView.swift; sourceTree = "<group>"; };
+		80889FFC2C14A9D100F73C8A /* JoinedEventsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinedEventsView.swift; sourceTree = "<group>"; };
 		80889FFE2C14B33900F73C8A /* EventDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventDetailsView.swift; sourceTree = "<group>"; };
 		8088A0002C14E4F600F73C8A /* EventListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventListView.swift; sourceTree = "<group>"; };
 		8088A0042C14E5BC00F73C8A /* EventsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsViewModel.swift; sourceTree = "<group>"; };
@@ -209,9 +209,9 @@
 		80A755972C11F1D100095D31 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
-				8088A0062C14E95300F73C8A /* MyEvents */,
 				80A755952C11F02700095D31 /* ProfileView.swift */,
-				80889FFC2C14A9D100F73C8A /* SignedEventsView.swift */,
+				8088A0062C14E95300F73C8A /* MyEvents */,
+				80889FFC2C14A9D100F73C8A /* JoinedEventsView.swift */,
 			);
 			path = Profile;
 			sourceTree = "<group>";
@@ -446,7 +446,7 @@
 				802203572C10D73E00757C1E /* RegisterView.swift in Sources */,
 				802203612C1105F300757C1E /* UserService.swift in Sources */,
 				802203502C10D3F900757C1E /* AuthService.swift in Sources */,
-				80889FFD2C14A9D100F73C8A /* SignedEventsView.swift in Sources */,
+				80889FFD2C14A9D100F73C8A /* JoinedEventsView.swift in Sources */,
 				8022035E2C11054400757C1E /* Color.swift in Sources */,
 				80A94ACE2C1217E6002C07F3 /* DiscoverView.swift in Sources */,
 				80A755962C11F02700095D31 /* ProfileView.swift in Sources */,

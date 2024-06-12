@@ -12,6 +12,9 @@ import SwiftUI
 
 struct AddEventView: View {
     @Environment(\.presentationMode) var presentationMode
+    @EnvironmentObject var authService: AuthService
+    
+    
     @State private var title: String = ""
     @State private var description: String = ""
     @State private var eventDate: Date = Date()
@@ -139,7 +142,7 @@ struct AddEventView: View {
                                 latitude: selectedCoordinates.latitude,
                                 longitude: selectedCoordinates.longitude
                             ),
-                            userId: "123",
+                            userId: authService.currentUser?.id ?? "",
                             participants: [],
                             duration: duration, city: city, availableSlots: numberOfSlots, imageURL: imageURL)
                     ) { error in
@@ -176,5 +179,5 @@ struct AddEventView: View {
 
 
 #Preview{
-    AddEventView()
+    AddEventView().environmentObject(AuthService())
 }

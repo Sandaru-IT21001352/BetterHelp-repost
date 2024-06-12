@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Kingfisher
 
 struct MyEventsView: View {
     @StateObject var eventViewModel = EventListViewModel()
@@ -16,7 +17,7 @@ struct MyEventsView: View {
             NavigationLink {
                 EventDetailsView(event: event)
             } label: {
-                EventRow()
+                EventRow(event: event)
             }
         }
            
@@ -36,12 +37,18 @@ struct MyEventsView: View {
 
 
 struct EventRow: View {
+    let event: Event
     var body: some View {
-        HStack {
+        HStack {       
+            KFImage(URL(string: event.imageURL)!)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 100)
+                .cornerRadius(10)
             VStack(alignment: .leading) {
-                Text("Event Title")
+                Text(event.title)
                     .font(.headline)
-                Text("Event Description")
+                Text(event.city)
                     .font(.subheadline)
             }
         }

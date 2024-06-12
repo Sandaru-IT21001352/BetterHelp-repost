@@ -7,21 +7,32 @@
 
 import SwiftUI
 import Kingfisher
-
 struct EventListView: View {
     @StateObject var eventViewModel = EventListViewModel()
+
+    @State private var searchText = ""
+
+    var filteredEvents: [Event] {
+        if searchText.isEmpty {
+            return eventViewModel.events
+        } else {
+            return eventViewModel.events.filter { $0.title.lowercased().contains(searchText.lowercased()) }
+        }
+    }
     
     var body: some View {
         NavigationStack {
-            List(eventViewModel.events) { event in
-                NavigationLink {
-                    EventDetailsView(event: event)
-                } label: {
+            List(filteredEvents) { event in
+                NavigationLink(destination: EventDetailsView(event: event)) {
                     EventRowView(event: event)
                 }
             }
-            .navigationTitle("Events")
+            .listStyle(.plain)
+            
+            .navigationTitle("Search Events")
+            .searchable(text: $searchText)
         }
+        
     }
 }
 
@@ -35,20 +46,6 @@ struct EventRowView: View {
     let event: Event
     
     var body: some View {
-//        VStack(alignment: .leading) {
-//            Text(event.title)
-//                .font(.headline)
-////            Text(event.description)
-////                .font(.subheadline)
-////            Text("Date: \(event.date.dateValue())")
-////                .font(.caption)
-////            Text("Location: \(event.city)")
-////                .font(.caption)
-//            KFImage(URL(string: event.imageURL)!)
-//                .resizable()
-//                .scaledToFit()
-//            
-//        }
         VStack(alignment: .leading){
             KFImage(URL(string: event.imageURL)!)
                 .resizable()
@@ -58,7 +55,25 @@ struct EventRowView: View {
             Text(event.title)
                 .foregroundStyle(.primary)
                 .font(.headline)
+                .fontWeight(.bold)
+            HStack {
+                Text(event.city)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text(dateString(from: event.date.dateValue()))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
-        .padding(.leading, 15)
+        
     }
 }
+
+
+  func dateString(from date: Date) -> String {
+    let formatter = DateFormatter()
+    formatter.dateStyle = .medium  // Adjust date style as needed
+    formatter.timeStyle = .none
+    return formatter.string(from: date)
+  }

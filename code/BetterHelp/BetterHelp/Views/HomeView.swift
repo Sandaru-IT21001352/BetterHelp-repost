@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    @State private var selection = 2
+    @State private var selection = 0
     
     var body: some View {
             TabView(selection: $selection){
@@ -22,12 +22,6 @@ struct HomeView: View {
                         Label("Discover", systemImage: "map.fill")
                     }
                     .tag(1)
-//                UpcommingView()
-//                    .badge("!")
-//                    .tabItem {
-//                        Label("Notifications", systemImage: "bell.fill")
-//                    }
-//                    .tag(1)
                 ProfileView()
 
                     .tabItem {

@@ -23,9 +23,9 @@ struct ProfileView: View {
                 }
                 
                 NavigationLink {
-                    SignedEventsView()
+                    JoinedEventsView()
                 } label: {
-                    Text("Signed events")
+                    Text("Joined events")
                 }
                 
                 NavigationLink {
